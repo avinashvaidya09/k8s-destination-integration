@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-destination-integration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: k8s-destination-integration
+  template:
+    metadata:
+      labels:
+        app: k8s-destination-integration
+    spec:
+      containers:
+      - name: k8s-destination-integration
+        image: avinashvaidya685/k8s-destination-integration:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+        env:
+        - name: SERVICE_BINDING_ROOT
+          value: "/bindings"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+        volumeMounts:
+        - name: destination-service-binding-vol
+          mountPath: "/bindings/destination-service"
+          readOnly: true
+      volumes:
+      - name: destination-service-binding-vol
+        secret:
+          secretName: destination-service-binding-secret
+      imagePullSecrets:
+      - name: docker-hub-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: k8s-destination-integration
+spec:
+  selector:
+    app: k8s-destination-integration
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+---
+apiVersion: services.cloud.sap.com/v1
+kind: ServiceInstance
+metadata:
+  name: destination-service-instance
+spec:
+  serviceOfferingName: destination
+  servicePlanName: lite
+---
+apiVersion: services.cloud.sap.com/v1
+kind: ServiceBinding
+metadata:
+  name: destination-service-binding
+spec:
+  serviceInstanceName: destination-service-instance
+  secretName: destination-service-binding-secret
