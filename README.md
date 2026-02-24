@@ -1,4 +1,4 @@
-# k8s Destination POC Deployment Guide
+# k8s Destination Integration Deployment Guide
 
 This guide explains how to build, deploy, and test the k8s Destination POC application on a k8s cluster.
 
@@ -83,7 +83,7 @@ This configuration mounts the secret created by the ServiceBinding as a volume i
 
 5. Tag the Docker image:
    ```bash
-   docker tag k8s-destination-integration:latest avinashvaidya685/k8s-destination-integration:latest
+   docker tag avinashvaidya685/k8s-destination-integration:latest avinashvaidya685/k8s-destination-integration:latest
    ```
    This command tags the local image for pushing to the Docker registry.
 
@@ -128,4 +128,4 @@ This configuration mounts the secret created by the ServiceBinding as a volume i
     This command shows the logs from the application pod, which can be useful for troubleshooting.
 
 
-If all steps are successful, your k8s Destination POC application is deployed and working correctly.
+If all steps are successful, you have successfully integrated your kubernetes workload with API securely leveraging destination service.
